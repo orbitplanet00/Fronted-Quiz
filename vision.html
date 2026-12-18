@@ -86,7 +86,9 @@
       return;
     }
     const mode = document.getElementById('mode').value === 'Untimed practice' ? 'practice' : 'timed';
-    window.location.href = 'index.html?subject=' + encodeURIComponent(subject) + '&mode=' + mode + '&count=' + selectedCount;
+    const difficulty = document.getElementById('difficulty').value;
+    const topic = document.getElementById('topic').value;
+    window.location.href = 'index.html?subject=' + encodeURIComponent(subject) + '&mode=' + mode + '&count=' + selectedCount + '&difficulty=' + encodeURIComponent(difficulty) + '&topic=' + encodeURIComponent(topic);
   });
 </script>
 </body>
