@@ -46,7 +46,7 @@ function safeHistory(){try{return JSON.parse(localStorage.getItem('mcqlab')||'[]
 function saveHistory(item){const h=safeHistory();h.unshift(item);try{localStorage.setItem('mcqlab',JSON.stringify(h.slice(0,50)))}catch(e){}}
 function renderHistory(){const h=safeHistory();$('history').innerHTML=h.length?h.slice(0,5).map(x=>'<div class="history"><span>'+escapeHtml(x.topic||'Test')+' · '+escapeHtml(x.date||'')+'</span><b>'+Number(x.score||0)+'%</b></div>').join(''):'No completed tests yet. Take a practice session to see your results here.'}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function shuffle(list){const a=list.slice();for(let n=a.length-1;n>0;n--){const j=Math.floor(Math.random()*(n+1));[a[n],a[j]]=[a[j],a[n]]}return a}
+function decodeEntities(value){const node=document.createElement('textarea');node.innerHTML=value;return node.value}\nfunction shuffle(list){const a=list.slice();for(let n=a.length-1;n>0;n--){const j=Math.floor(Math.random()*(n+1));[a[n],a[j]]=[a[j],a[n]]}return a}
 function start(subject,timed,count,difficulty,topic,minutes){
  const cfg={subject:subject||'all',timed:timed!==false,count:Number.isInteger(count)?count:0,difficulty:difficulty||'Mixed',topic:topic||'All topics',minutes:Number(minutes)||30};
  let pool=raw.filter(q=>(cfg.subject==='all'||q[0]===cfg.subject)&&(cfg.difficulty==='Mixed'||q[5]===cfg.difficulty)&&(cfg.topic==='All topics'||q[6]===cfg.topic));
@@ -64,7 +64,7 @@ function renderQuestion(){
  $('answered').textContent=answers.filter(x=>x!==null).length+' answered';
  $('qbar').style.width=((current+1)/qs.length*100)+'%';
  $('question').textContent=q[1];$('options').innerHTML='';
- q[2].forEach((value,index)=>{const button=document.createElement('button');button.type='button';button.className='option'+(answers[current]===index?' selected':'');const letter=document.createElement('span');letter.className='letter';letter.textContent=String.fromCharCode(65+index);const text=document.createElement('span');text.textContent=value;button.append(letter,text);button.addEventListener('click',()=>selectAnswer(index));$('options').append(button)});
+ q[2].forEach((value,index)=>{const button=document.createElement('button');button.type='button';button.className='option'+(answers[current]===index?' selected':'');const letter=document.createElement('span');letter.className='letter';letter.textContent=String.fromCharCode(65+index);const text=document.createElement('span');text.textContent=decodeEntities(value);button.append(letter,text);button.addEventListener('click',()=>selectAnswer(index));$('options').append(button)});
  $('prevBtn').disabled=current===0;$('prevBtn').style.opacity=current===0?'.45':'1';
  $('nextBtn').textContent=current===qs.length-1?'Finish review →':'Next question →';
  $('flagBtn').textContent=flags[current]?'★ Marked for review':'☆ Mark for review';
