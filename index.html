@@ -28,7 +28,8 @@ const raw = window.VISION_QUESTION_BANK;
 let qs=[],ans=[],i=0,secs=1200,timer=null,lastTopic='all',lastTimed=true;
 const $=x=>document.getElementById(x);
 function stats(){let h=JSON.parse(localStorage.getItem('mcqlab')||'[]');if(h.length){let b=Math.max(...h.map(x=>x.score));$('best').textContent=b+'%';$('bestbar').style.width=b+'%';$('attempts').textContent=h.length+' completed tests';$('history').innerHTML=h.slice(0,6).map(x=>'<div class="history"><span>'+x.topic+' · '+x.date+'</span><b>'+x.score+'%</b></div>').join('')}}
-function start(topic,timed){lastTopic=topic;lastTimed=timed;qs=raw.filter(q=>topic==='all'||q[0]===topic);\n  for(let n=qs.length-1;n>0;n--){const j=Math.floor(Math.random()*(n+1));[qs[n],qs[j]]=[qs[j],qs[n]];}ans=Array(qs.length).fill(null);i=0;secs=topic==='all'?1200:600;$('home').style.display='none';$('result').style.display='none';$('quiz').style.display='block';if(timer)clearInterval(timer);if(timed){clock();timer=setInterval(()=>{secs--;clock();if(secs<=0)finish()},1000)}else $('timer').textContent='Practice mode';draw()}
+function start(topic,timed){lastTopic=topic;lastTimed=timed;qs=raw.filter(q=>topic==='all'||q[0]===topic);
+  for(let n=qs.length-1;n>0;n--){const j=Math.floor(Math.random()*(n+1));[qs[n],qs[j]]=[qs[j],qs[n]];}ans=Array(qs.length).fill(null);i=0;secs=topic==='all'?1200:600;$('home').style.display='none';$('result').style.display='none';$('quiz').style.display='block';if(timer)clearInterval(timer);if(timed){clock();timer=setInterval(()=>{secs--;clock();if(secs<=0)finish()},1000)}else $('timer').textContent='Practice mode';draw()}
 function startTargeted(){lastTopic="Targeted revision";lastTimed=true;const ids=[26,40,16,23,9,18,19,12,22,21,28,11,15,35,39,7,10];qs=ids.map(id=>raw[id-1]);ans=Array(qs.length).fill(null);i=0;secs=900;$("home").style.display="none";$("result").style.display="none";$("quiz").style.display="block";if(timer)clearInterval(timer);clock();timer=setInterval(()=>{secs--;clock();if(secs<=0)finish()},1000);draw()}
 function clock(){$('timer').textContent=String(Math.floor(secs/60)).padStart(2,'0')+':'+String(secs%60).padStart(2,'0')}
 function draw(){let q=qs[i];$('meta').textContent=q[0]+' · QUESTION '+(i+1)+' OF '+qs.length;$('qbar').style.width=i/qs.length*100+'%';$('question').textContent=q[1];$('options').innerHTML=q[2].map((v,n)=>'<button class="option '+(ans[i]===n?'selected':'')+'" onclick="pick('+n+')"><b>'+String.fromCharCode(65+n)+'.</b> '+v+'</button>').join('');$('answered').textContent=ans.filter(x=>x!==null).length+' answered';$('next').textContent=i===qs.length-1?'Submit assessment':'Next →'}
@@ -39,6 +40,6 @@ function home(){if(timer)clearInterval(timer);$('quiz').style.display='none';$('
 // Vision Core Practice deep links: ?subject=HTML|CSS|JavaScript|Git|all
 const requestedSubject = new URLSearchParams(location.search).get('subject');
 if (requestedSubject && ['HTML','CSS','JavaScript','Git','all'].includes(requestedSubject)) {
-  start(requestedSubject, true);
+  start(requestedSubject, new URLSearchParams(location.search).get('mode') !== 'practice');
 }
 </script></body></html>
