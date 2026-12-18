@@ -46,7 +46,8 @@ function safeHistory(){try{return JSON.parse(localStorage.getItem('mcqlab')||'[]
 function saveHistory(item){const h=safeHistory();h.unshift(item);try{localStorage.setItem('mcqlab',JSON.stringify(h.slice(0,50)))}catch(e){}}
 function renderHistory(){const h=safeHistory();$('history').innerHTML=h.length?h.slice(0,5).map(x=>'<div class="history"><span>'+escapeHtml(x.topic||'Test')+' · '+escapeHtml(x.date||'')+'</span><b>'+Number(x.score||0)+'%</b></div>').join(''):'No completed tests yet. Take a practice session to see your results here.'}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function decodeEntities(value){const node=document.createElement('textarea');node.innerHTML=value;return node.value}\nfunction shuffle(list){const a=list.slice();for(let n=a.length-1;n>0;n--){const j=Math.floor(Math.random()*(n+1));[a[n],a[j]]=[a[j],a[n]]}return a}
+function decodeEntities(value){const node=document.createElement('textarea');node.innerHTML=value;return node.value}
+function shuffle(list){const a=list.slice();for(let n=a.length-1;n>0;n--){const j=Math.floor(Math.random()*(n+1));[a[n],a[j]]=[a[j],a[n]]}return a}
 function start(subject,timed,count,difficulty,topic,minutes){
  const cfg={subject:subject||'all',timed:timed!==false,count:Number.isInteger(count)?count:0,difficulty:difficulty||'Mixed',topic:topic||'All topics',minutes:Number(minutes)||30};
  let pool=raw.filter(q=>(cfg.subject==='all'||q[0]===cfg.subject)&&(cfg.difficulty==='Mixed'||q[5]===cfg.difficulty)&&(cfg.topic==='All topics'||q[6]===cfg.topic));
