@@ -86,7 +86,7 @@
       return;
     }
     const mode = document.getElementById('mode').value === 'Untimed practice' ? 'practice' : 'timed';
-    window.location.href = 'index.html?subject=' + encodeURIComponent(subject) + '&mode=' + mode;
+    window.location.href = 'index.html?subject=' + encodeURIComponent(subject) + '&mode=' + mode + '&count=' + selectedCount;
   });
 </script>
 </body>
