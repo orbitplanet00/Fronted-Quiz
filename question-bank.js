@@ -1,44 +1,44 @@
 // Shared starter question bank for Vision Core Practice.
-// Each record: [subject, prompt, options, correctOptionIndex, explanation]
+// Each record: [subject, prompt, options, correctOptionIndex, explanation, difficulty, topic]
 window.VISION_QUESTION_BANK = [
-['HTML','Which declaration tells the browser to use modern HTML?',['&lt;html5&gt;','&lt;!DOCTYPE html&gt;','&lt;doctype&gt;','&lt;head&gt;'],1,'It triggers standards mode and identifies the document as HTML5.'],
-['HTML','Which element creates a hyperlink?',['&lt;link&gt;','&lt;a&gt;','&lt;href&gt;','&lt;url&gt;'],1,'The anchor element uses href to define the destination.'],
-['HTML','Which attribute provides alternative text for an image?',['title','alt','src','name'],1,'Alt text communicates image meaning when it cannot be seen.'],
-['HTML','Which element represents the main page content?',['&lt;section&gt;','&lt;header&gt;','&lt;main&gt;','&lt;footer&gt;'],2,'Use the main landmark for the dominant page content.'],
-['HTML','Which input type is intended for email addresses?',['text','mail','email','address'],2,'type=email provides email-oriented validation and input behavior.'],
-['HTML','Which element marks a major navigation region?',['&lt;nav&gt;','&lt;aside&gt;','&lt;summary&gt;','&lt;label&gt;'],0,'The nav element marks a block of navigation links.'],
-['HTML','How do you associate a label with an input?',['Matching name','for matching input id','Matching class','Matching placeholder'],1,'The label for value should match the input id.'],
-['HTML','Which attribute makes a form field mandatory?',['validate','required','mustfill','needed'],1,'The required boolean attribute prevents submission when empty.'],
-['HTML','Which is the highest-level heading?',['&lt;h6&gt;','&lt;head&gt;','&lt;h1&gt;','&lt;heading&gt;'],2,'h1 is the highest-level heading in the heading hierarchy.'],
-['HTML','Which element embeds video with native controls?',['&lt;media&gt;','&lt;movie&gt;','&lt;video controls&gt;','&lt;embed-video&gt;'],2,'The video element supports native controls and source elements.'],
-['CSS','Which property changes text colour?',['font-color','color','text-style','background'],1,'The color property sets foreground text color.'],
-['CSS','Which property adds space inside an element border?',['margin','padding','gap','outline'],1,'Padding is the inner spacing between content and border.'],
-['CSS','Which layout system is primarily one-dimensional?',['Grid','Flexbox','Float','Table'],1,'Flexbox lays out items along a row or column axis.'],
-['CSS','position: fixed positions an element relative to what by default?',['Normal flow','Viewport','Parent text','Previous sibling'],1,'A fixed element is positioned relative to the viewport.'],
-['CSS','Which selector targets id="header"?',['.header','#header','header','*header'],1,'The # prefix selects an element by its id.'],
-['CSS','Which declaration enables a two-dimensional grid layout?',['display:flex','display:grid','position:grid','layout:2d'],1,'display:grid establishes a grid formatting context.'],
-['CSS','What does box-sizing: border-box do?',['Removes padding','Includes padding and border in declared dimensions','Adds a border','Changes display'],1,'Declared width and height include content, padding and border.'],
-['CSS','Which unit is relative to the root font size?',['em','rem','px','vh'],1,'rem is based on the root element font size.'],
-['CSS','Which at-rule is used for responsive breakpoints?',['@screen','@responsive','@media','@device'],2,'Media queries apply styles when conditions match.'],
-['CSS','Which property controls stacking order?',['layer','stack','z-index','order'],2,'z-index controls stack level within a stacking context.'],
-['JavaScript','Which keyword declares a block-scoped variable that can be reassigned?',['const','var','let','static'],2,'let is block-scoped and allows reassignment.'],
-['JavaScript','What does typeof [] return?',['array','object','undefined','list'],1,'Arrays are objects in JavaScript, so typeof returns object.'],
-['JavaScript','Which method adds an item to the end of an array?',['pop()','shift()','push()','unshift()'],2,'push appends one or more items to the end.'],
-['JavaScript','What does === compare?',['Value only','Type only','Value and type','Variable names'],2,'Strict equality compares without type coercion.'],
-['JavaScript','Which method parses JSON text into a JavaScript value?',['JSON.stringify()','JSON.parse()','JSON.convert()','JSON.object()'],1,'JSON.parse converts a JSON string into its corresponding value.'],
-['JavaScript','What does a Promise represent?',['A loop','The eventual result of an async operation','A CSS rule','A synchronous callback'],1,'A Promise can be pending, fulfilled or rejected.'],
-['JavaScript','Which block handles an error thrown inside try?',['catch','error','throw','finally'],0,'catch receives an exception from the try block.'],
-['JavaScript','Which array method transforms every item into a new array?',['forEach','map','find','some'],1,'map returns a new array containing callback results.'],
-['JavaScript','What does addEventListener do?',['Adds CSS','Registers an event handler','Creates an element','Stops propagation'],1,'It registers a function to run when an event occurs.'],
-['JavaScript','Which keyword pauses an async function until a Promise settles?',['defer','await','pause','yield'],1,'await suspends the async function until the Promise settles.'],
-['Git','Which command copies a remote repository locally?',['git push','git clone','git commit','git status'],1,'git clone creates a local copy of a repository.'],
-['Git','Which command records staged changes in history?',['git add','git pull','git commit','git merge'],2,'git commit creates a commit from staged changes.'],
-['Git','Which command shows working tree and staging status?',['git status','git log','git init','git branch'],0,'git status reports changed, staged and untracked files.'],
-['Git','Which command stages app.js?',['git stage app.js','git add app.js','git commit app.js','git push app.js'],1,'git add places file changes in the staging area.'],
-['Git','Which command lists local branches?',['git branches','git list','git branch','git show'],2,'git branch lists local branches by default.'],
-['Git','What does git pull generally do?',['Uploads commits','Fetches and integrates remote changes','Deletes a branch','Creates a tag'],1,'git pull fetches from a remote and integrates the selected branch.'],
-['Git','Which command sends local commits to a remote?',['git push','git fetch','git init','git diff'],0,'git push publishes local commits to the configured remote.'],
-['Git','What is a merge conflict?',['A deleted repository','Changes Git cannot combine automatically','A failed login','A missing commit message'],1,'A conflict requires a person to choose or combine intended changes.'],
-['Git','Which command creates and switches to a new branch?',['git branch -d feature','git checkout -b feature','git merge feature','git status feature'],1,'git checkout -b creates the branch and switches to it.'],
-['Git','What does .gitignore do?',['Deletes files','Lists files Git should ignore','Stores commits','Changes remote URL'],1,'Patterns in .gitignore tell Git which untracked files to ignore.']
+['HTML','Which declaration tells the browser to use modern HTML?',['&lt;html5&gt;','&lt;!DOCTYPE html&gt;','&lt;doctype&gt;','&lt;head&gt;'],1,'It triggers standards mode and identifies the document as HTML5.',"Easy","Fundamentals"]
+['HTML','Which element creates a hyperlink?',['&lt;link&gt;','&lt;a&gt;','&lt;href&gt;','&lt;url&gt;'],1,'The anchor element uses href to define the destination.',"Easy","Structure"]
+['HTML','Which attribute provides alternative text for an image?',['title','alt','src','name'],1,'Alt text communicates image meaning when it cannot be seen.',"Easy","Media"]
+['HTML','Which element represents the main page content?',['&lt;section&gt;','&lt;header&gt;','&lt;main&gt;','&lt;footer&gt;'],2,'Use the main landmark for the dominant page content.',"Easy","Structure"]
+['HTML','Which input type is intended for email addresses?',['text','mail','email','address'],2,'type=email provides email-oriented validation and input behavior.',"Easy","Forms"]
+['HTML','Which element marks a major navigation region?',['&lt;nav&gt;','&lt;aside&gt;','&lt;summary&gt;','&lt;label&gt;'],0,'The nav element marks a block of navigation links.',"Easy","Structure"]
+['HTML','How do you associate a label with an input?',['Matching name','for matching input id','Matching class','Matching placeholder'],1,'The label for value should match the input id.',"Medium","Forms"]
+['HTML','Which attribute makes a form field mandatory?',['validate','required','mustfill','needed'],1,'The required boolean attribute prevents submission when empty.',"Easy","Forms"]
+['HTML','Which is the highest-level heading?',['&lt;h6&gt;','&lt;head&gt;','&lt;h1&gt;','&lt;heading&gt;'],2,'h1 is the highest-level heading in the heading hierarchy.',"Easy","Structure"]
+['HTML','Which element embeds video with native controls?',['&lt;media&gt;','&lt;movie&gt;','&lt;video controls&gt;','&lt;embed-video&gt;'],2,'The video element supports native controls and source elements.',"Medium","Media"]
+['CSS','Which property changes text colour?',['font-color','color','text-style','background'],1,'The color property sets foreground text color.',"Easy","Fundamentals"]
+['CSS','Which property adds space inside an element border?',['margin','padding','gap','outline'],1,'Padding is the inner spacing between content and border.',"Easy","Layout"]
+['CSS','Which layout system is primarily one-dimensional?',['Grid','Flexbox','Float','Table'],1,'Flexbox lays out items along a row or column axis.',"Easy","Layout"]
+['CSS','position: fixed positions an element relative to what by default?',['Normal flow','Viewport','Parent text','Previous sibling'],1,'A fixed element is positioned relative to the viewport.',"Medium","Layout"]
+['CSS','Which selector targets id="header"?',['.header','#header','header','*header'],1,'The # prefix selects an element by its id.',"Easy","Selectors"]
+['CSS','Which declaration enables a two-dimensional grid layout?',['display:flex','display:grid','position:grid','layout:2d'],1,'display:grid establishes a grid formatting context.',"Medium","Layout"]
+['CSS','What does box-sizing: border-box do?',['Removes padding','Includes padding and border in declared dimensions','Adds a border','Changes display'],1,'Declared width and height include content, padding and border.',"Medium","Layout"]
+['CSS','Which unit is relative to the root font size?',['em','rem','px','vh'],1,'rem is based on the root element font size.',"Easy","Fundamentals"]
+['CSS','Which at-rule is used for responsive breakpoints?',['@screen','@responsive','@media','@device'],2,'Media queries apply styles when conditions match.',"Medium","Responsive"]
+['CSS','Which property controls stacking order?',['layer','stack','z-index','order'],2,'z-index controls stack level within a stacking context.',"Medium","Layout"]
+['JavaScript','Which keyword declares a block-scoped variable that can be reassigned?',['const','var','let','static'],2,'let is block-scoped and allows reassignment.',"Easy","Fundamentals"]
+['JavaScript','What does typeof [] return?',['array','object','undefined','list'],1,'Arrays are objects in JavaScript, so typeof returns object.',"Easy","Fundamentals"]
+['JavaScript','Which method adds an item to the end of an array?',['pop()','shift()','push()','unshift()'],2,'push appends one or more items to the end.',"Easy","Arrays"]
+['JavaScript','What does === compare?',['Value only','Type only','Value and type','Variable names'],2,'Strict equality compares without type coercion.',"Medium","Fundamentals"]
+['JavaScript','Which method parses JSON text into a JavaScript value?',['JSON.stringify()','JSON.parse()','JSON.convert()','JSON.object()'],1,'JSON.parse converts a JSON string into its corresponding value.',"Medium","Fundamentals"]
+['JavaScript','What does a Promise represent?',['A loop','The eventual result of an async operation','A CSS rule','A synchronous callback'],1,'A Promise can be pending, fulfilled or rejected.',"Medium","Async"]
+['JavaScript','Which block handles an error thrown inside try?',['catch','error','throw','finally'],0,'catch receives an exception from the try block.',"Easy","Async"]
+['JavaScript','Which array method transforms every item into a new array?',['forEach','map','find','some'],1,'map returns a new array containing callback results.',"Medium","Arrays"]
+['JavaScript','What does addEventListener do?',['Adds CSS','Registers an event handler','Creates an element','Stops propagation'],1,'It registers a function to run when an event occurs.',"Medium","DOM"]
+['JavaScript','Which keyword pauses an async function until a Promise settles?',['defer','await','pause','yield'],1,'await suspends the async function until the Promise settles.',"Medium","Async"]
+['Git','Which command copies a remote repository locally?',['git push','git clone','git commit','git status'],1,'git clone creates a local copy of a repository.',"Easy","Git basics"]
+['Git','Which command records staged changes in history?',['git add','git pull','git commit','git merge'],2,'git commit creates a commit from staged changes.',"Easy","Git basics"]
+['Git','Which command shows working tree and staging status?',['git status','git log','git init','git branch'],0,'git status reports changed, staged and untracked files.',"Easy","Git basics"]
+['Git','Which command stages app.js?',['git stage app.js','git add app.js','git commit app.js','git push app.js'],1,'git add places file changes in the staging area.',"Easy","Git basics"]
+['Git','Which command lists local branches?',['git branches','git list','git branch','git show'],2,'git branch lists local branches by default.',"Easy","Branches"]
+['Git','What does git pull generally do?',['Uploads commits','Fetches and integrates remote changes','Deletes a branch','Creates a tag'],1,'git pull fetches from a remote and integrates the selected branch.',"Medium","Remote workflow"]
+['Git','Which command sends local commits to a remote?',['git push','git fetch','git init','git diff'],0,'git push publishes local commits to the configured remote.',"Easy","Remote workflow"]
+['Git','What is a merge conflict?',['A deleted repository','Changes Git cannot combine automatically','A failed login','A missing commit message'],1,'A conflict requires a person to choose or combine intended changes.',"Medium","Branches"]
+['Git','Which command creates and switches to a new branch?',['git branch -d feature','git checkout -b feature','git merge feature','git status feature'],1,'git checkout -b creates the branch and switches to it.',"Medium","Branches"]
+['Git','What does .gitignore do?',['Deletes files','Lists files Git should ignore','Stores commits','Changes remote URL'],1,'Patterns in .gitignore tell Git which untracked files to ignore.',"Easy","Git basics"]
 ];
