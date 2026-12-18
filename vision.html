@@ -80,8 +80,13 @@
     const label = subject === 'all' ? 'Frontend combined' : subject;
     const notice = document.getElementById('notice');
     const available = subject === 'all' ? 40 : 10;
-    notice.textContent = label + ' · ' + selectedCount + ' requested. The current curated bank has ' + available + ' questions for this selection. We will not repeat questions to fill a larger set. AI generation is not connected yet. Use the subject card above to start the available practice test, or return when AI sets are enabled.';
-    notice.style.display = 'block';
+    if (selectedCount > available) {
+      notice.textContent = label + ' · ' + selectedCount + ' requested, but only ' + available + ' curated questions are currently available. No questions will be duplicated. AI generation is the next step.';
+      notice.style.display = 'block';
+      return;
+    }
+    const mode = document.getElementById('mode').value === 'Untimed practice' ? 'practice' : 'timed';
+    window.location.href = 'index.html?subject=' + encodeURIComponent(subject) + '&mode=' + mode;
   });
 </script>
 </body>
