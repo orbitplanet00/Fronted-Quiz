@@ -39,7 +39,8 @@ function showReview(mode){const indices=qs.map((q,n)=>n).filter(n=>mode==='all'|
 function retry(){if(lastTopic==="Targeted revision")startTargeted();else start(lastTopic,lastTimed)}
 function home(){if(timer)clearInterval(timer);$('quiz').style.display='none';$('result').style.display='none';$('home').style.display='block';stats()}stats();
 // Vision Core Practice deep links: ?subject=HTML|CSS|JavaScript|Git|all
-const params = new URLSearchParams(location.search);\nconst requestedSubject = params.get('subject');
+const params = new URLSearchParams(location.search);
+const requestedSubject = params.get('subject');
 if (requestedSubject && ['HTML','CSS','JavaScript','Git','all'].includes(requestedSubject)) {
   start(requestedSubject, params.get('mode') !== 'practice', Number(params.get('count')) || undefined, params.get('difficulty') || 'Mixed', params.get('topic') || 'All topics');
 }
