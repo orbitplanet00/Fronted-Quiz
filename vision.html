@@ -30,7 +30,7 @@
   </header>
   <main>
     <section class="hero">
-      <div><div class="eyebrow">Your practice space starts here</div><h1>Practice smarter.<br>Build real confidence.</h1><p>Focused frontend quizzes, clear explanations and a better way to prepare. Learn one concept at a time, or challenge yourself with a full assessment.</p><div class="hero-actions"><a class="btn btn-white" href="#subjects">Explore subjects&nbsp; ↗</a><a class="btn btn-ghost" href="index.html">Open current MCQ Lab</a></div></div>
+      <div><div class="eyebrow">Your practice space starts here</div><h1>Practice smarter.<br>Build real confidence.</h1><p>Focused frontend quizzes, clear explanations and a better way to prepare. Learn one concept at a time, or challenge yourself with a full assessment.</p><div class="hero-actions"><a class="btn btn-white" href="#subjects">Explore subjects&nbsp; ↗</a><a class="btn btn-ghost" href="index.html?subject=all">Open combined assessment</a></div></div>
       <div class="hero-art"><div class="orbit"><span class="dot d1">H</span><span class="dot d2">C</span><span class="dot d3">JS</span><span class="dot d4">G</span><div class="core">V</div></div></div>
     </section>
     <section class="stats">
@@ -40,10 +40,10 @@
     </section>
     <div class="section-head" id="subjects"><div><h2>Choose your subject</h2><p>Each subject will have its own practice sets and assessments.</p></div><span class="text-link">FRONTEND FOUNDATION</span></div>
     <section class="subjects">
-      <a class="subject" href="index.html"><div class="subject-top"><span class="subject-icon html">HTML</span><span class="level">SUBJECT 01</span></div><h3>HTML 1</h3><p>Structure, semantic elements, forms, links and multimedia.</p><div class="subject-foot"><span>Open current practice ↗</span><span>10 questions</span></div></a>
-      <a class="subject" href="index.html"><div class="subject-top"><span class="subject-icon css">CSS</span><span class="level">SUBJECT 02</span></div><h3>CSS 2</h3><p>Selectors, box model, Flexbox, Grid and responsive layouts.</p><div class="subject-foot"><span>Open current practice ↗</span><span>10 questions</span></div></a>
-      <a class="subject" href="index.html"><div class="subject-top"><span class="subject-icon js">JS</span><span class="level">SUBJECT 03</span></div><h3>JavaScript 3</h3><p>Core syntax, functions, arrays, DOM, events and async JS.</p><div class="subject-foot"><span>Open current practice ↗</span><span>10 questions</span></div></a>
-      <a class="subject" href="index.html"><div class="subject-top"><span class="subject-icon git">Git</span><span class="level">SUBJECT 04</span></div><h3>Git 4</h3><p>Commits, branches, merging, remotes and GitHub workflow.</p><div class="subject-foot"><span>Open current practice ↗</span><span>10 questions</span></div></a>
+      <a class="subject" href="index.html?subject=HTML"><div class="subject-top"><span class="subject-icon html">HTML</span><span class="level">SUBJECT 01</span></div><h3>HTML 1</h3><p>Structure, semantic elements, forms, links and multimedia.</p><div class="subject-foot"><span>Open current practice ↗</span><span>10 questions</span></div></a>
+      <a class="subject" href="index.html?subject=CSS"><div class="subject-top"><span class="subject-icon css">CSS</span><span class="level">SUBJECT 02</span></div><h3>CSS 2</h3><p>Selectors, box model, Flexbox, Grid and responsive layouts.</p><div class="subject-foot"><span>Open current practice ↗</span><span>10 questions</span></div></a>
+      <a class="subject" href="index.html?subject=JavaScript"><div class="subject-top"><span class="subject-icon js">JS</span><span class="level">SUBJECT 03</span></div><h3>JavaScript 3</h3><p>Core syntax, functions, arrays, DOM, events and async JS.</p><div class="subject-foot"><span>Open current practice ↗</span><span>10 questions</span></div></a>
+      <a class="subject" href="index.html?subject=Git"><div class="subject-top"><span class="subject-icon git">Git</span><span class="level">SUBJECT 04</span></div><h3>Git 4</h3><p>Commits, branches, merging, remotes and GitHub workflow.</p><div class="subject-foot"><span>Open current practice ↗</span><span>10 questions</span></div></a>
     </section>
     <div class="section-head" id="builder"><div><h2>Build your MCQ set</h2><p>Choose the subject, difficulty and question count before starting.</p></div></div>
     <section class="builder">
@@ -51,13 +51,13 @@
         <h3>Customize your practice</h3><p>Set up the quiz that matches your revision goal.</p>
         <div class="field-grid">
           <div class="field"><label for="subject">SUBJECT</label><select id="subject"><option value="all">Frontend combined</option><option>HTML</option><option>CSS</option><option>JavaScript</option><option>Git</option></select></div>
-          <div class="field"><label for="difficulty">DIFFICULTY</label><select id="difficulty"><option>Mixed</option><option>Easy</option><option>Medium</option><option>Hard</option></select></div>
+          <div class="field"><label for="difficulty">DIFFICULTY</label><select id="difficulty"><option value="Mixed">Mixed</option><option>Easy</option><option>Medium</option><option>Hard</option></select></div>
           <div class="field"><label for="mode">TEST MODE</label><select id="mode"><option>Timed</option><option>Untimed practice</option></select></div>
-          <div class="field"><label for="topic">TOPIC</label><select id="topic"><option>All topics</option><option>Fundamentals</option><option>Layout and styling</option><option>DOM and interaction</option><option>Workflow and commands</option></select></div>
+          <div class="field"><label for="topic">TOPIC</label><select id="topic"><option>All topics</option><option>Structure</option><option>Forms</option><option>Media</option><option>Selectors</option><option>Layout</option><option>Responsive</option><option>Fundamentals</option><option>Arrays</option><option>Async</option><option>DOM</option><option>Git basics</option><option>Branches</option><option>Remote workflow</option></select></div>
         </div>
         <div class="field" style="margin-top:17px"><label>NUMBER OF QUESTIONS</label><div class="counts" id="counts"><button class="count" data-count="20">20</button><button class="count active" data-count="30">30</button><button class="count" data-count="40">40</button><button class="count" data-count="50">50</button><button class="count" data-count="60">60</button><button class="count" data-count="75">75</button><button class="count" data-count="100">100</button><button class="count" data-count="125">125</button><button class="count" data-count="150">150</button></div></div>
       </div>
-      <aside class="builder-note"><strong>AI-powered question sets</strong><p>Vision is being prepared to generate fresh MCQs based on your selected subject, topic and difficulty. The question-count selector is in place. Secure AI generation and account-based progress are the next implementation steps.</p><div class="notice" id="notice" role="status"></div><button class="btn" id="startBtn">Prepare my quiz</button><p style="margin-top:10px">For now, use the current MCQ Lab for the live 40-question bank and existing scoring/review features.</p><a class="text-link" href="index.html">Go to current MCQ Lab ↗</a></aside>
+      <aside class="builder-note"><strong>AI-powered question sets</strong><p>Vision is being prepared to generate fresh MCQs based on your selected subject, topic and difficulty. The question-count selector is in place. Secure AI generation and account-based progress are the next implementation steps.</p><div class="notice" id="notice" role="status"></div><button class="btn" id="startBtn">Prepare my quiz</button><p style="margin-top:10px">For now, use the current MCQ Lab for the live 40-question bank and existing scoring/review features.</p><a class="text-link" href="index.html?subject=all">Open combined assessment ↗</a></aside>
     </section>
     <div class="section-head" id="features"><div><h2>Made for consistent progress</h2><p>The platform foundation is being built around practical revision.</p></div></div>
     <section class="features">
@@ -79,8 +79,16 @@
     const subject = document.getElementById('subject').value;
     const label = subject === 'all' ? 'Frontend combined' : subject;
     const notice = document.getElementById('notice');
-    notice.textContent = label + ' · ' + selectedCount + ' questions selected. AI question generation is not connected yet, so this set cannot be started until the secure generation service is configured. You can practise the existing question bank using the current MCQ Lab.';
-    notice.style.display = 'block';
+    const available = subject === 'all' ? 40 : 10;
+    if (selectedCount > available) {
+      notice.textContent = label + ' · ' + selectedCount + ' requested, but only ' + available + ' curated questions are currently available. No questions will be duplicated. AI generation is the next step.';
+      notice.style.display = 'block';
+      return;
+    }
+    const mode = document.getElementById('mode').value === 'Untimed practice' ? 'practice' : 'timed';
+    const difficulty = document.getElementById('difficulty').value;
+    const topic = document.getElementById('topic').value;
+    window.location.href = 'index.html?subject=' + encodeURIComponent(subject) + '&mode=' + mode + '&count=' + selectedCount + '&difficulty=' + encodeURIComponent(difficulty) + '&topic=' + encodeURIComponent(topic);
   });
 </script>
 </body>
