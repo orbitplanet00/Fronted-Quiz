@@ -37,8 +37,40 @@ body{background:radial-gradient(ellipse at 70% -20%,#28216a55,transparent 45%),v
 .builder-note{background:#111a39;border-color:#303e79}.builder-note p,.empty{color:#c0c7e6}
 .attempt{border-color:#30385e}.footnote{color:#e8e8ff}
 @media(max-width:760px){.hero:after{display:none}.hero{padding:23px}}
+
+.theme-toggle{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:7px 11px;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap}
+.theme-toggle .theme-symbol{font-size:15px;line-height:1}
+.theme-toggle:focus-visible{outline:2px solid #a56cff;outline-offset:3px}
+html[data-theme="light"]{color-scheme:light}
+html[data-theme="dark"]{color-scheme:dark}
+html[data-theme="light"] body{background:#f7f8fc;color:#182238}
+html[data-theme="light"] .sidebar{background:#fff;border-color:#e7eaf1}
+html[data-theme="light"] .brand small{color:#8993a8}
+html[data-theme="light"] .nav-label{color:#a0a8b8}
+html[data-theme="light"] .nav a{color:#68758d}
+html[data-theme="light"] .nav a:hover,html[data-theme="light"] .nav a.active{background:#eef0ff;color:#465cf5;box-shadow:none}
+html[data-theme="light"] .sidebar-bottom{background:#f6f7ff;color:#6d7890;border:0}
+html[data-theme="light"] .sidebar-bottom b{color:#182238}
+html[data-theme="light"] .track,html[data-theme="light"] .theme-toggle{background:#fff;border-color:#e7eaf1;color:#65718a}
+html[data-theme="light"] .avatar{background:#e9ecff;color:#465cf5;border-color:#dfe4ff}
+html[data-theme="light"] .stat,html[data-theme="light"] .panel,html[data-theme="light"] .subject,html[data-theme="light"] .mode-card{background:#fff;border-color:#e7eaf1;box-shadow:0 4px 18px #26365e05}
+html[data-theme="light"] .stat-icon,html[data-theme="light"] .mode-icon{background:#f0f2ff;color:#465cf5}
+html[data-theme="light"] .stat span,html[data-theme="light"] .section-head p,html[data-theme="light"] .mode-card p,html[data-theme="light"] .subject p,html[data-theme="light"] .subject-bottom span,html[data-theme="light"] .available,html[data-theme="light"] .attempt span,html[data-theme="light"] .empty{color:#718096}
+html[data-theme="light"] .section-head h2,html[data-theme="light"] .panel-head h3,html[data-theme="light"] .mode-card h3,html[data-theme="light"] .subject h3{color:#182238}
+html[data-theme="light"] .link,html[data-theme="light"] .subject-bottom a,html[data-theme="light"] .mode-card a{color:#465cf5}
+html[data-theme="light"] .subject:hover{border-color:#cbd2ff;box-shadow:0 12px 28px #26365e12}
+html[data-theme="light"] .subject-bottom{border-color:#f0f1f5}
+html[data-theme="light"] .subject-bottom a{background:#f5f6ff;border-color:#e2e6ff}
+html[data-theme="light"] .field label{color:#68758d}
+html[data-theme="light"] .field select{background:#fbfcff;border-color:#e7eaf1;color:#182238}
+html[data-theme="light"] .count{background:#fff;border-color:#e7eaf1;color:#65718a}
+html[data-theme="light"] .count.active{background:#eef0ff;border-color:#bdc5ff;color:#465cf5}
+html[data-theme="light"] .builder-note{background:#f6f7ff;border-color:#e9ebff}
+html[data-theme="light"] .builder-note p{color:#718096}
+html[data-theme="light"] .attempt{border-color:#f0f1f5}
+html[data-theme="light"] .footnote{color:#9aa3b3}
 </style>
-</head>
+<script>(function(){try{var t=localStorage.getItem('vision-theme');document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}})();</script></head>
 <body>
 <div class="layout">
 <aside class="sidebar">
@@ -53,8 +85,8 @@ body{background:radial-gradient(ellipse at 70% -20%,#28216a55,transparent 45%),v
 <div class="sidebar-bottom"><b>Frontend preparation</b>Build strong fundamentals in HTML, CSS, JavaScript and Git. Keep practising consistently.</div>
 </aside>
 <main class="main">
-<div class="mobile-head"><a class="brand" href="vision.html"><span class="brand-mark">V</span><span>VISION<small>CORE PRACTICE</small></span></a><span class="track">FRONTEND TRACK</span></div>
-<div class="topbar"><div class="crumb">Learning space / <b>Dashboard</b></div><div class="top-actions"><span class="track">HTML · CSS · JS · GIT</span><span class="avatar">V</span></div></div>
+<div class="mobile-head"><a class="brand" href="vision.html"><span class="brand-mark">V</span><span>VISION<small>CORE PRACTICE</small></span></a><button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle colour theme"><span class="theme-symbol">🌙</span><span>Dark</span></button></div>
+<div class="topbar"><div class="crumb">Learning space / <b>Dashboard</b></div><div class="top-actions"><span class="track">HTML · CSS · JS · GIT</span><button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle colour theme"><span class="theme-symbol">🌙</span><span>Dark</span></button><span class="avatar">V</span></div></div>
 <section class="welcome"><div><h1>Good to see you. Ready to practise?</h1><p>Your frontend preparation space. Learn concepts, take timed tests and review every mistake.</p></div><span class="date">CORE FRONTEND PREPARATION</span></section>
 <section class="hero"><div><div class="eyebrow">Your next step starts here</div><h2>Prepare with purpose.<br>Perform with confidence.</h2><p>Build your fundamentals with focused practice, then test yourself under exam conditions with timed mock assessments.</p><div class="hero-actions"><a class="btn btn-white" href="#practice">Start practising ↗</a><a class="btn btn-glass" href="#mock">Explore mock tests</a></div></div><div class="hero-art"><div class="ring"><span class="ring-dot rd1">H</span><span class="ring-dot rd2">C</span><span class="ring-dot rd3">JS</span><span class="ring-dot rd4">G</span><div class="ring-core">V</div></div></div></section>
 <section class="stats" id="progress">
@@ -132,4 +164,4 @@ $('htmlCount').textContent=counts.HTML+' available';$('cssCount').textContent=co
 renderCounts();renderStats();
 })();
 </script>
-</body></html>
+<script>(function(){var root=document.documentElement;function setTheme(theme){root.setAttribute('data-theme',theme);try{localStorage.setItem('vision-theme',theme)}catch(e){}document.querySelectorAll('[data-theme-toggle]').forEach(function(btn){var light=theme==='light';btn.setAttribute('aria-label',light?'Switch to dark theme':'Switch to light theme');btn.setAttribute('aria-pressed',String(light));btn.innerHTML='<span class="theme-symbol">'+(light?'☀️':'🌙')+'</span><span>'+(light?'Light':'Dark')+'</span>'})}document.querySelectorAll('[data-theme-toggle]').forEach(function(btn){btn.addEventListener('click',function(){setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark')})});setTheme(root.getAttribute('data-theme')==='light'?'light':'dark')})();</script></body></html>
